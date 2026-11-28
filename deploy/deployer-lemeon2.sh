@@ -61,6 +61,11 @@ COMMIT=$(git rev-parse HEAD)
 [ "$COMMIT" = "$(git rev-parse origin/main)" ] || { echo "main local et origin/main diffèrent : pousse d'abord."; exit 1; }
 SHORT=${COMMIT:0:7}
 
+# Revue de securite du diff qui part en prod (go de Gilles du 28/11/2026, ~/ghdev/parc/revue-secu) :
+# BLOQUANT ou revue impossible = rien ne part, sans derogation. Base = le commit que lemeon2 sert.
+EN_PROD=$(ssh "$REMOTE_HOST" git -C "$REMOTE_DIR" rev-parse HEAD) || { echo "Commit en prod illisible : revue de securite impossible."; exit 1; }
+~/ghdev/parc/revue-secu "$PWD" "$EN_PROD" "$COMMIT" || { echo "Revue de securite BLOQUANT ou impossible : rien ne part en prod."; exit 1; }
+
 log "Build local du site (commit ${SHORT})…"
 npm ci
 npm run generate
