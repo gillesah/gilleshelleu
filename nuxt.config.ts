@@ -1,3 +1,5 @@
+import { pageRoutes } from './data/routes'
+
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
 
@@ -30,14 +32,8 @@ export default defineNuxtConfig({
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
       ],
       script: [
-        { src: 'https://www.googletagmanager.com/gtag/js?id=G-STRVN3BWB7', async: true },
-        {
-          innerHTML:
-            "window.dataLayer = window.dataLayer || [];" +
-            "function gtag(){dataLayer.push(arguments);}" +
-            "gtag('js', new Date());" +
-            "gtag('config', 'G-STRVN3BWB7');",
-        },
+        // Mesure d'audience sans cookie (Plausible auto-hébergé).
+        { src: 'https://plausible.forgr.co/js/script.js', defer: true, 'data-domain': 'gilleshelleu.com' },
       ],
     },
   },
@@ -48,13 +44,8 @@ export default defineNuxtConfig({
     preset: 'static',
     prerender: {
       routes: [
-        '/methode',
-        '/cv',
-        '/projets/forgr',
-        '/projets/fluenzr',
-        '/projets/ciicir',
-        '/projets/timalio',
-        '/projets/gulliver',
+        ...pageRoutes,
+        '/sitemap.xml',
       ],
     },
   },
